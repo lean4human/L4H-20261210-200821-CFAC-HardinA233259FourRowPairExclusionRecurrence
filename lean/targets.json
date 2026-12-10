@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-200821-CFAC-HardinA233259FourRowPairExclusionRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the array count satisfy the following empirical recurrence for every integer $n>8$?\n\n$$a(n)=160a(n-1)-6144a(n-2)+86016a(n-3)-393216a(n-4).$$",
+          "title": "Hardin’s recurrence for four-row six-colour arrays with antidiagonal exclusions (OEIS A233259)",
+          "value": "A proof turns an empirical formula for normalized six-colour array counts into an exact recurrence at all widths covered by the formula."
+        },
+        "zh": {
+          "statement": "对每个整数 $n>8$，数组计数是否满足下列经验递推式？\n\n$$a(n)=160a(n-1)-6144a(n-2)+86016a(n-3)-393216a(n-4).$$",
+          "title": "Hardin 的四行六色数组反对角排斥递推（OEIS A233259）",
+          "value": "证明将归一化六色数组计数的经验公式确立为对所列范围全部宽度成立的精确递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A233259, NAME, OFFSET (1,1) and FORMULA, which reads “Empirical: a(n) = 160*a(n-1) -6144*a(n-2) +86016*a(n-3) -393216*a(n-4) for n>8.”",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited as the author of the OEIS entry dated 6 December 2013. The FORMULA labels the recurrence empirical. Trureturing later formalized the complete recurrence for every width at least nine in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233259Strip.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+        "revision": "14e63217689fb008eb32410fa147af45db6c0876",
+        "sha256": "a589e791c785abc5bc470b10c512ea5f9d4112937ac1e14774b99c184626a6ad"
+      },
+      "state": "preparing",
+      "target_digest": "13ae0a1e496294d90a364bc1270f6b70ebbc24fed898ddb12c277f1979d45a86"
+    }
+  }
 }
