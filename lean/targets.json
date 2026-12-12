@@ -24,6 +24,30 @@
           "value": "证明将归一化六色数组计数的经验公式确立为对所列范围全部宽度成立的精确递推。"
         }
       },
+      "review": {
+        "boundary_cases": "Width one starts the count and has no neighbouring-column bonds. Width nine is the first asserted recurrence instance, with smallest lagged width five.",
+        "correspondence": {
+          "conclusion": "The signed integer equality has the same four lags and coefficients as the empirical formula and ranges over every width strictly greater than eight.",
+          "correspondence": "For each width in the assertion, subtract nine to get the unique natural index in the Lean target. Its five translated indices preserve the left side and the four lags exactly.",
+          "definitions": "A width specifies a finite array of four rows over six colours. The natural-valued count is the cardinality of the subset satisfying the top-left, bond and row-major conditions.",
+          "hypotheses": "The count is for positive widths. Only horizontally adjacent and up-right antidiagonally adjacent cells are compared. The first cell is zero and earlier colours are required only when a colour with a predecessor constraint occurs.",
+          "reviewer": "site-review-gsoMTosck0pXdccOfGvBkh_s-OU_ZshcK5YVMmH4Ebc",
+          "scope": "The empirical recurrence is the sole assertion in the OEIS FORMULA section. The Blueprint registers the later full resolution. Its counting bridge and the width-nine certificate support the recurrence.",
+          "source_statement": "The NAME, OFFSET and single empirical assertion in the FORMULA section of OEIS A233259 specify the counted arrays, first width and order-four recurrence. The AUTHOR section credits R. H. Hardin."
+        },
+        "dependencies": "The proposition uses finite function enumeration, decidable filtering, natural row-major ranks and integer arithmetic from Mathlib. The optional proof imports the registered fixed Trureturing declaration.",
+        "domains": "Zero-based row and column indices and six colour values are represented by the corresponding finite types. Widths are natural numbers and all recurrence arithmetic is over the integers.",
+        "evidence": {
+          "audit_sha256": "4989ae631e9fa2213332d2842e3d2f2af1ba43e35536b40f97e9bfd5dd384cc7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dc36d71e5bb88f52d8131afefa8941769fd09d756b9065821a8ddcee81f5f2e1"
+        },
+        "nonvacuity": "At any positive width assign zero to every even column and one to every odd column, identically in all four rows. The top-left colour is zero, every bond joins distinct colours summing to one and the implications about higher colours hold.",
+        "preparer": "site-publication-14e63217689fb008eb32410fa147af45db6c0876",
+        "reviewer": "site-review-gsoMTosck0pXdccOfGvBkh_s-OU_ZshcK5YVMmH4Ebc",
+        "source_sha256": "a589e791c785abc5bc470b10c512ea5f9d4112937ac1e14774b99c184626a6ad",
+        "target_digest": "13ae0a1e496294d90a364bc1270f6b70ebbc24fed898ddb12c277f1979d45a86"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "14e63217689fb008eb32410fa147af45db6c0876",
         "sha256": "a589e791c785abc5bc470b10c512ea5f9d4112937ac1e14774b99c184626a6ad"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "13ae0a1e496294d90a364bc1270f6b70ebbc24fed898ddb12c277f1979d45a86"
     }
   }
