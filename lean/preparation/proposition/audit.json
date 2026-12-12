@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Width one gives a single column with four cells. Every count used in the recurrence has width at least five.",
+      "clause": "array-domain",
+      "conclusion": "A function on the product gives exactly one colour per cell, so it uniquely represents a source array.",
+      "definitions": "Fin four represents the rows from zero through three, Fin width represents the columns and Fin six represents the colours from zero through five.",
+      "dependencies": "The finite function type supplies the universe over which the legal predicate is evaluated.",
+      "hypotheses": "The source count is indexed by positive widths and the legal-cell predicate selects the admissible functions.",
+      "nonvacuity": "The space of raw arrays contains the constant-zero function at every width and the alternating-column function is legal at positive widths.",
+      "quantifiers": "For each positive width the count ranges over all functions from the cells to the colours.",
+      "scope_and_credit": "The size and alphabet come from Hardin’s NAME section and the positive starting width comes from OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition holds at width one when the first entry is zero. At width zero the column witness is impossible.",
+      "clause": "top-left",
+      "conclusion": "The first conjunct of Legal forces the colour at the unique top-left cell to be zero.",
+      "definitions": "A finite column with value zero represents the first column and the fixed row index zero represents the top row.",
+      "dependencies": "Only the finite column index and the array function are used in the top-left requirement.",
+      "hypotheses": "A positive width supplies the first column, and finite indices with the same value are equal.",
+      "nonvacuity": "The alternating-column array has colour zero throughout the first column and meets this constraint.",
+      "quantifiers": "Every counted function is required to possess a zero-valued cell in row zero at column zero.",
+      "scope_and_credit": "Hardin’s NAME separately specifies the zero top-left element of the four-row arrays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one has no successor column. At larger widths the rightmost possible pair uses the last two columns, and antidiagonals can reach the bottom row on the left.",
+      "clause": "adjacent-pairs",
+      "conclusion": "Each such pair must have distinct entries and their ordinary values must have sum different from five, equivalent to excluding the complementary colour.",
+      "definitions": "The left entry has row s and the right entry row r. Equal rows give horizontal bonds and a left row one greater than the right gives an antidiagonal bond.",
+      "dependencies": "Finite row and column bounds select the bonds, and the sum uses natural values of the colours.",
+      "hypotheses": "A successor column must be within the width. For an antidiagonal pair the right-hand cell can be in any of the upper three rows.",
+      "nonvacuity": "At width two both kinds of bonds occur, and an array with column colours zero and one satisfies both exclusions.",
+      "quantifiers": "The Lean predicate quantifies over every left column with a successor and every pair of finite row indices.",
+      "scope_and_credit": "Hardin’s NAME names the horizontal and antidiagonal bond directions and excludes equality and complementary values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict inequality rules out using the cell itself. The rank increases across rows even from the last column of one row to the first column of the next.",
+      "clause": "row-major-order",
+      "conclusion": "The two implications enforce the stated first-appearance order for colours one through four. Once a first occurrence has an earlier witness, the same witness precedes all later occurrences of that colour.",
+      "definitions": "Multiplying the row by the width and then adding the column gives the strict row-major rank used for both witnesses.",
+      "dependencies": "The witness ranks compare natural numbers and the colour tests compare values in the six-element finite type.",
+      "hypotheses": "Each witness requirement applies when its specified later colour occurs. An absent colour can be omitted if no occurring colour requires it.",
+      "nonvacuity": "The array alternating columns of colours zero and one meets the rule, and the OEIS width-three examples show arrays with forced predecessor colours present.",
+      "quantifiers": "For each cell of colour two, three or four the first implication requires an earlier cell of colour one. For each cell of colour three the second implication requires an earlier cell of colour two.",
+      "scope_and_credit": "Hardin’s NAME gives the row-major order requirements. The fixed Blueprint definition displays both predicates and their strict rank comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original first width is one. The extension of the Lean count to width zero is empty because the top-left condition needs a column.",
+      "clause": "literal-count",
+      "conclusion": "The count is a natural number. The target casts each term to the integers before it uses the count in the signed recurrence.",
+      "definitions": "The cardinality of the filtered finite set counts every function satisfying Legal exactly once.",
+      "dependencies": "Mathlib supplies the finite universe and filtering. The local decidability declarations implement the legal predicate for filtering.",
+      "hypotheses": "A counted function must satisfy all three parts of Legal, including the fixed top-left entry.",
+      "nonvacuity": "A legal alternating-column array exists at each positive width, including the first width of the source count.",
+      "quantifiers": "For each natural width the counting function enumerates the full finite function space at that width.",
+      "scope_and_credit": "Hardin defines the array count in the NAME section and places its first term at width one through OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural parameter zero gives width nine and predecessor widths eight through five. Every larger width admits a unique natural parameter.",
+      "clause": "integer-recurrence",
+      "conclusion": "The four signed coefficients are positive one hundred sixty, negative six thousand one hundred forty-four, positive eighty-six thousand sixteen and negative three hundred ninety-three thousand two hundred sixteen.",
+      "definitions": "The five count indices in the Lean equality are the selected width and its first four predecessors.",
+      "dependencies": "The challenge uses the defined count and ordinary integer arithmetic. The fixed result proves the same positive direction for all natural parameters.",
+      "hypotheses": "The index shift enforces the source lower bound. Each term is explicitly cast from the natural-valued count to the integers.",
+      "nonvacuity": "The original domain includes width nine and all larger integers. Each width uses counts over finite nonempty sets of legal arrays.",
+      "quantifiers": "The source quantifies over integer widths strictly greater than eight. The Lean target quantifies over every natural parameter, with width that parameter plus nine.",
+      "scope_and_credit": "Hardin’s OEIS FORMULA labels this recurrence empirical. The Trureturing Blueprint registers the full solution and distinguishes its base instance from the complete result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dc36d71e5bb88f52d8131afefa8941769fd09d756b9065821a8ddcee81f5f2e1",
+  "repository": "lean4human/L4H-20261210-200821-CFAC-HardinA233259FourRowPairExclusionRecurrence",
+  "reviewer_operation": "site-review-gsoMTosck0pXdccOfGvBkh_s-OU_ZshcK5YVMmH4Ebc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The external OEIS source has one empirical recurrence. The review accounts for the array domain, first entry, two directions of constrained bonds, both colour-precedence requirements, literal counting, first width and the signed relation at every permitted width. The Lean index shift is a bijection onto exactly those widths. The source examples and table reference give context for this same count. The later full Trureturing theorem proves the registered positive proposition.",
+  "source_digest": "a589e791c785abc5bc470b10c512ea5f9d4112937ac1e14774b99c184626a6ad",
+  "target_id": "proposition"
+}

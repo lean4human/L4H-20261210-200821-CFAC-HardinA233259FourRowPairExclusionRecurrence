@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the number of functions\n$$A:\\{0,1,2,3\\}\\times\\{0,\\ldots,n-1\\}\\to\\{0,1,2,3,4,5\\}$$\nsatisfying the following conditions.",
+      "id": "array-domain",
+      "lean_fragment": "fun A : Fin 4 × Fin n → Fin 6 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $A(0,0)=0$.",
+      "id": "top-left",
+      "lean_fragment": "(∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For each horizontal pair of cells $(r,j),(r,j+1)$ with $0\\le r<4$ and $0\\le j<n-1$, and each antidiagonal pair $(r,j+1),(r+1,j)$ with $0\\le r<3$ and $0\\le j<n-1$, the two entries differ and their sum is different from $5$.",
+      "id": "adjacent-pairs",
+      "lean_fragment": "    (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 4),\n      (r = s ∨ r.val + 1 = s.val) →\n      A (s, j) ≠ A (r, ⟨j.val + 1, h⟩) ∧\n        (A (s, j)).val + (A (r, ⟨j.val + 1, h⟩)).val ≠ 5) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Strict row-major order compares cell ranks $rn+j$. Every occurrence of $2$, $3$ or $4$ has an earlier occurrence of $1$, and every occurrence of $3$ has an earlier occurrence of $2$. Colours may be absent.",
+      "id": "row-major-order",
+      "lean_fragment": "def HardinA233259Target.normal {n : ℕ} (A : Fin 4 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count each array satisfying these conditions once. The sequence starts at width $1$. The recurrence is an equality over the integers.",
+      "id": "literal-count",
+      "lean_fragment": "def HardinA233259Target.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 4 × Fin n → Fin 6 =>\n    HardinA233259Target.Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the array count satisfy the following empirical recurrence for every integer $n>8$?\n\n$$a(n)=160a(n-1)-6144a(n-2)+86016a(n-3)-393216a(n-4).$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA233259Target.a (n + 9) : ℤ) =\n      160 * (HardinA233259Target.a (n + 8) : ℤ) -\n      6144 * (HardinA233259Target.a (n + 7) : ℤ) +\n      86016 * (HardinA233259Target.a (n + 6) : ℤ) -\n      393216 * (HardinA233259Target.a (n + 5) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-14e63217689fb008eb32410fa147af45db6c0876",
+  "reading": {
+    "en": {
+      "contribution": "The statement spells out the two permitted kinds of neighbouring cells, the forbidden colour pairs and the first-appearance conditions. It asks for the integer recurrence at every width in Hardin’s stated range.",
+      "credit": "R. H. Hardin authored the original OEIS entry, dated December 2013. The entry presents the recurrence as empirical. Trureturing later formalized a proof for every width covered by the original assertion.",
+      "motivation": "Hardin recorded an empirical rule for counting normalized six-colour arrays with four rows. It asks whether the preceding four counts determine each count from width nine onward by the specified recurrence.",
+      "statement": "Does the array count satisfy the following empirical recurrence for every integer $n>8$?\n\n$$a(n)=160a(n-1)-6144a(n-2)+86016a(n-3)-393216a(n-4).$$",
+      "title": "Hardin’s recurrence for four-row six-colour arrays with antidiagonal exclusions (OEIS A233259)"
+    },
+    "zh": {
+      "contribution": "题面逐项写出两类相邻格、禁止的取值组合以及颜色首次出现的先后条件，要求在 Hardin 所列的全部宽度上成立整数递推等式。",
+      "credit": "原始整数数列在线百科全书条目由 R. H. Hardin 撰写，条目日期为二〇一三年十二月。原条目将递推列为经验公式。Trureturing 后来给出了覆盖原断言全部宽度的形式化证明。",
+      "motivation": "Hardin 为四行归一化六色数组的计数记下了一条经验规律，询问从宽度九起，每个计数是否都能按给定递推式由前四项确定。",
+      "statement": "对每个整数 $n>8$，数组计数是否满足下列经验递推式？\n\n$$a(n)=160a(n-1)-6144a(n-2)+86016a(n-3)-393216a(n-4).$$",
+      "title": "Hardin 的四行六色数组反对角排斥递推（OEIS A233259）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-200821-CFAC-HardinA233259FourRowPairExclusionRecurrence",
+  "review_scope": {
+    "boundary_cases": "Width one starts the count and has no neighbouring-column bonds. Width nine is the first asserted recurrence instance, with smallest lagged width five.",
+    "correspondence": {
+      "conclusion": "The signed integer equality has the same four lags and coefficients as the empirical formula and ranges over every width strictly greater than eight.",
+      "correspondence": "For each width in the assertion, subtract nine to get the unique natural index in the Lean target. Its five translated indices preserve the left side and the four lags exactly.",
+      "definitions": "A width specifies a finite array of four rows over six colours. The natural-valued count is the cardinality of the subset satisfying the top-left, bond and row-major conditions.",
+      "hypotheses": "The count is for positive widths. Only horizontally adjacent and up-right antidiagonally adjacent cells are compared. The first cell is zero and earlier colours are required only when a colour with a predecessor constraint occurs.",
+      "reviewer": "site-review-gsoMTosck0pXdccOfGvBkh_s-OU_ZshcK5YVMmH4Ebc",
+      "scope": "The empirical recurrence is the sole assertion in the OEIS FORMULA section. The Blueprint registers the later full resolution. Its counting bridge and the width-nine certificate support the recurrence.",
+      "source_statement": "The NAME, OFFSET and single empirical assertion in the FORMULA section of OEIS A233259 specify the counted arrays, first width and order-four recurrence. The AUTHOR section credits R. H. Hardin."
+    },
+    "dependencies": "The proposition uses finite function enumeration, decidable filtering, natural row-major ranks and integer arithmetic from Mathlib. The optional proof imports the registered fixed Trureturing declaration.",
+    "domains": "Zero-based row and column indices and six colour values are represented by the corresponding finite types. Widths are natural numbers and all recurrence arithmetic is over the integers.",
+    "nonvacuity": "At any positive width assign zero to every even column and one to every odd column, identically in all four rows. The top-left colour is zero, every bond joins distinct colours summing to one and the implications about higher colours hold.",
+    "preparer": "site-publication-14e63217689fb008eb32410fa147af45db6c0876",
+    "reviewer": "site-review-gsoMTosck0pXdccOfGvBkh_s-OU_ZshcK5YVMmH4Ebc",
+    "source_sha256": "a589e791c785abc5bc470b10c512ea5f9d4112937ac1e14774b99c184626a6ad",
+    "target_digest": "13ae0a1e496294d90a364bc1270f6b70ebbc24fed898ddb12c277f1979d45a86"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A233259, NAME, OFFSET (1,1) and FORMULA, which reads “Empirical: a(n) = 160*a(n-1) -6144*a(n-2) +86016*a(n-3) -393216*a(n-4) for n>8.”",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited as the author of the OEIS entry dated 6 December 2013. The FORMULA labels the recurrence empirical. Trureturing later formalized the complete recurrence for every width at least nine in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233259Strip.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+    "revision": "14e63217689fb008eb32410fa147af45db6c0876",
+    "sha256": "a589e791c785abc5bc470b10c512ea5f9d4112937ac1e14774b99c184626a6ad"
+  },
+  "source_digest": "a589e791c785abc5bc470b10c512ea5f9d4112937ac1e14774b99c184626a6ad",
+  "sources": {
+    "README.md": {
+      "sha256": "a589e791c785abc5bc470b10c512ea5f9d4112937ac1e14774b99c184626a6ad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef HardinA233259Target.normal {n : ℕ} (A : Fin 4 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)\n\ndef HardinA233259Target.Legal {n : ℕ} (A : Fin 4 × Fin n → Fin 6) : Prop :=\n  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧\n    (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 4),\n      (r = s ∨ r.val + 1 = s.val) →\n      A (s, j) ≠ A (r, ⟨j.val + 1, h⟩) ∧\n        (A (s, j)).val + (A (r, ⟨j.val + 1, h⟩)).val ≠ 5) ∧\n    HardinA233259Target.normal A\n\ninstance HardinA233259Target.instDecidableNormal {n : ℕ}\n    (A : Fin 4 × Fin n → Fin 6) :\n    Decidable (HardinA233259Target.normal A) :=\n  inferInstanceAs (Decidable (∀ _, _ ∧ _))\n\nprivate instance HardinA233259Target.instDecidableLegal {n : ℕ}\n    (A : Fin 4 × Fin n → Fin 6) :\n    Decidable (HardinA233259Target.Legal A) := by\n  letI := HardinA233259Target.instDecidableNormal A\n  exact inferInstanceAs (Decidable (_ ∧ _ ∧ _))\n\ndef HardinA233259Target.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 4 × Fin n → Fin 6 =>\n    HardinA233259Target.Legal A)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA233259Target.a (n + 9) : ℤ) =\n      160 * (HardinA233259Target.a (n + 8) : ℤ) -\n      6144 * (HardinA233259Target.a (n + 7) : ℤ) +\n      86016 * (HardinA233259Target.a (n + 6) : ℤ) -\n      393216 * (HardinA233259Target.a (n + 5) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "13ae0a1e496294d90a364bc1270f6b70ebbc24fed898ddb12c277f1979d45a86"
+  },
+  "target_id": "proposition"
+}
